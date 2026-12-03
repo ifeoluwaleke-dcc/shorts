@@ -125,7 +125,7 @@ class TermScene(Scene):
             if a <= t < b: hl.update(h)
         self.T.draw(im, t, self.box, hl=hl, fsize=self.fsize)
         x0, y0, x1, y1 = self.box
-        for (a, kind) in self.stamps: stamp(im, kind, x1 - 85, y1 - 85, t, a, size=110)
+        for (a, kind) in self.stamps: stamp(im, kind, x1 - 70, y0 + 32, t, a, size=84)
         if self.timer and self.timer[0] <= t < self.timer[1]:
             d = ImageDraw.Draw(im); el = t - self.timer[0]; pulse = (math.sin(t * 8) + 1) / 2
             lab = f"WAITING  0:{int(el):02d}"; f = font(F_MONO_B, 34); tw = d.textlength(lab, font=f)
