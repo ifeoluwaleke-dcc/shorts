@@ -334,6 +334,7 @@ def offsets(scenes):
     return off, a
 
 def measure_shift(sc):
+    if getattr(sc, "shift", None) is not None: return sc.shift
     if not sc.auto_center: return 0
     bg = np.asarray(background()).astype(int); tops, bots = [], []
     for k in range(2, 12):
@@ -344,15 +345,19 @@ def measure_shift(sc):
     c = (min(tops) + max(bots)) / 2
     return int(round((H / 2 - c) / 60)) * 60
 
-_bgf = None
+_bgf = None; _bga = None
 def final(sc, dy, t):
-    global _bgf
-    if _bgf is None: _bgf = background(); scanlines(_bgf); grain(_bgf, 0)
+    """Shift only the scene's content (pixels that differ from the finished background) by dy."""
+    global _bgf, _bga
+    if _bgf is None:
+        _bgf = background(); scanlines(_bgf); grain(_bgf, 0); _bga = np.asarray(_bgf).astype(np.int16)
     im = sc.draw(t)
-    if dy > 0:
-        im.paste(im.crop((0, 0, W, H - dy)), (0, dy)); im.paste(_bgf.crop((0, 0, W, dy)), (0, 0))
-    elif dy < 0:
-        im.paste(im.crop((0, -dy, W, H)), (0, 0)); im.paste(_bgf.crop((0, H + dy, W, H)), (0, H + dy))
+    if dy:
+        m = (np.abs(np.asarray(im).astype(np.int16) - _bga).sum(2) > 18).astype(np.uint8) * 255
+        out = _bgf.copy(); mask = Image.fromarray(m)
+        if dy > 0: out.paste(im.crop((0, 0, W, H - dy)), (0, dy), mask.crop((0, 0, W, H - dy)))
+        else: out.paste(im.crop((0, -dy, W, H)), (0, 0), mask.crop((0, -dy, W, H)))
+        im = out
     watermark(im); return im
 
 def build_audio(slug, scenes, vodir, drop):
