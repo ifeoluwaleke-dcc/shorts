@@ -21,6 +21,7 @@ LINES = {
     "r1": "What I figured out. Empty doesn't mean empty.",
     "r2": "If a folder looks empty, run L S dash a, before you believe it.",
 }
+LINES["cta"] = CTA_LINE
 VD, VODIR = vo_build(LINES, SLUG)
 
 hook = Hook(VD, "hook", "$ ls", [("EMPTY FOLDER.", WHITE), ("EXCEPT", WHITE), ("IT WASN'T.", RED)], "I opened a folder… and it was empty.", cursor=True)
@@ -93,7 +94,7 @@ R = StackScene("figured_out", VD, [
     ("r2", [("gap", 20), ("text", "Folder looks empty? Before you believe it:", WHITE), ("gap", 10), ("chip", "ls -a")]),
 ], heading_text="// WHAT I FIGURED OUT")
 
-SCENES = [hook, A, B, C, D, E, R]
+SCENES = [hook, A, B, C, D, E, R, cta_scene(VD)]
 off, _ = offsets(SCENES)
 DROP = (off[1] + T.marks["empty1"], off[3] + G.marks["tab"])
 if __name__ == "__main__":

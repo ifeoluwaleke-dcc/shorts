@@ -16,6 +16,7 @@ LINES = {
     "i1": "Dot slash fixes the dash problem. And Tab autocompletes the name, and escapes the spaces for you.",
     "i2": "Lesson. Press Tab. Always press Tab.",
 }
+LINES["cta"] = CTA_LINE
 VD, VODIR = vo_build(LINES, SLUG)
 
 hook = Hook(VD, "hook", FN, [("SPACES WILL", WHITE), ("RUIN YOUR DAY.", RED)], "Spaces + two dashes. Linux hated it.")
@@ -54,7 +55,7 @@ D = StackScene("works", VD, [
     ("i2", [("anton", "PRESS TAB.", WHITE, 150), ("anton", "ALWAYS.", GREEN, 150), ("gap", 20), ("keycap", "TAB")]),
 ], heading_text="// WHY IT WORKS")
 
-SCENES = [hook, A, B, C, D]
+SCENES = [hook, A, B, C, D, cta_scene(VD)]
 off, _ = offsets(SCENES)
 DROP = (off[1] + T.marks["err"], off[3])
 if __name__ == "__main__":

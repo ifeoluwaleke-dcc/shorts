@@ -13,6 +13,7 @@ LINES = {
     "k1": "What worked. Cat, dot slash dash.",
     "i1": "The dot slash means, in this folder. So now Linux sees a file path, not a special symbol.",
 }
+LINES["cta"] = CTA_LINE
 VD, VODIR = vo_build(LINES, SLUG)
 
 hook = Hook(VD, "hook", "cat -", [("ONE DASH", WHITE), ("FROZE MY", WHITE), ("TERMINAL.", RED)], "…a file named just  -", cursor=True)
@@ -50,7 +51,7 @@ D = StackScene("works", VD, [("i1", [("chip", "./"), ("anton", "= IN THIS FOLDER
                                       ("text", "Now Linux sees a file path,", WHITE), ("text", "not a special symbol.", GREEN)])],
                heading_text="// WHY IT WORKS")
 
-SCENES = [hook, A, B, C, D]
+SCENES = [hook, A, B, C, D, cta_scene(VD)]
 off, _ = offsets(SCENES)
 DROP = (off[1] + T.marks["hang"], off[3])
 if __name__ == "__main__":

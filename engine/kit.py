@@ -271,6 +271,13 @@ class StackScene(Scene):
             y += hh
         return finish(im, t)
 
+# ---------------- standard ending ----------------
+CTA_LINE = "Follow for more content."
+def cta_scene(VD, key="cta"):
+    """Brand ending used on every Short (Ayo's scripted CTAs are ignored)."""
+    return StackScene("cta", VD, [(key, [("anton", "FOLLOW", GREEN, 160), ("anton", "FOR MORE CONTENT.", WHITE, 130),
+                                         ("gap", 40), ("arrow",)])])
+
 # ---------------- SFX ----------------
 SR = 48000
 rng = np.random.default_rng(3)
@@ -407,7 +414,10 @@ def render(slug, scenes, vodir, drop, outname, stills=False):
     build_audio(slug, scenes, vodir, drop)
     files = []
     for i, (sc, dy) in enumerate(zip(scenes, shifts)):
-        files.append(encode(f"{slug}_{i}_{sc.name}", sc.dur, lambda t, sc=sc, dy=dy: final(sc, dy, t)))
+        name = f"{slug}_{i}_{sc.name}"
+        if os.environ.get("REUSE") and os.path.exists(f"{BASE}/build/{name}.mp4"):
+            files.append(f"{BASE}/build/{name}.mp4"); continue
+        files.append(encode(name, sc.dur, lambda t, sc=sc, dy=dy: final(sc, dy, t)))
     lst = f"{BASE}/build/{slug}_list.txt"
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", f"{BASE}/build/{slug}_silent.mp4"], check=True)

@@ -15,6 +15,7 @@ LINES = {
     "b1": "Bonus. When you type the password, nothing shows on screen. Not even dots.",
     "b2": "That's normal. It's a security feature, not a bug.",
 }
+LINES["cta"] = CTA_LINE
 VD, VODIR = vo_build(LINES, SLUG)
 
 hook = Hook(VD, "hook", "ssh", [("DAY ONE.", WHITE), ("I COULDN'T", WHITE), ("EVEN LOG IN.", RED)], "…of a hacking game.")
@@ -59,7 +60,7 @@ D = StackScene("bonus", VD, [
 ], heading_text="// BONUS", hcolor=AMBER)
 
 
-SCENES = [hook, A, B, C, D]
+SCENES = [hook, A, B, C, D, cta_scene(VD)]
 off, _ = offsets(SCENES)
 DROP = (off[1] + T.marks["err"], off[3])
 if __name__ == "__main__":
